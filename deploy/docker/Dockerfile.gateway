@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.4
-FROM python:3.11-slim as builder
+FROM python:3.15-slim as builder
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
@@ -14,7 +14,7 @@ COPY amberclaw/backend/pyproject.toml amberclaw/backend/uv.lock amberclaw/backen
 RUN uv sync --frozen --no-install-project --no-dev
 
 # ---------------------------------------------------
-FROM python:3.11-slim as runtime
+FROM python:3.15-slim as runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
